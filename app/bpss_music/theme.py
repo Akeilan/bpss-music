@@ -2,12 +2,15 @@
 display in the middle, the blue-grey source list, striped song lists — in a light and a dark
 version. Every colour is set here so the desktop theme never shows through (X2-01).
 The light version is Solarpunk Dream: warm cream where it was grey, the title bar warming toward
-sunlight, the magenta and the green display as they were."""
+sunlight, the top bar sun-washed (gold fading to a pale wash of magenta), the magenta and the green
+display as they were."""
 
 LIGHT = dict(
     accent="#b8187f", accent_dark="#8f1262", accent_fg="#ffffff",
     bg="#eee7d3", fg="#1e1e1e", dim="#5f5f5f", line="#c9bd98",
     top1="#f4eedc", top2="#d9cda8", top_fg="#262626", title="#b8187f", title_fg="#ffffff", title_hover="#d23c9c", title2="#d87165",
+    topbar="linear-gradient(to right, #f6e3a8 0%, #eef0cf 55%, #f5dcea 100%)", topbar_line="#c98f22",
+    winbtn="alpha(#b8187f, 0.45)", winbtn_hover="alpha(#b8187f, 0.75)",
     lcd1="#f3f4ea", lcd2="#dfe3d0", lcd_fg="#1e2316", lcd_dim="#525a44", lcd_line="#8f9a7c",
     lcd_trough="#c3c9b1", lcd_fill="#59634a",
     src="#ece4d8", src_fg="#1e1e1e", src_head="#77687a", src_sel1="#d23c9c", src_sel2="#b0177a",
@@ -23,6 +26,8 @@ DARK = dict(
     accent="#e04aad", accent_dark="#b52a8a", accent_fg="#ffffff",
     bg="#2a2a2a", fg="#ececec", dim="#a6a6a6", line="#474747",
     top1="#4a4a4a", top2="#2e2e2e", top_fg="#ececec", title="#a8237d", title_fg="#ffffff", title_hover="#c43a95", title2="#a8237d",
+    topbar="linear-gradient(to bottom, #4a4a4a, #2e2e2e)", topbar_line="#474747",
+    winbtn="transparent", winbtn_hover="alpha(#ffffff, 0.12)",
     lcd1="#20251c", lcd2="#171b13", lcd_fg="#e3edd2", lcd_dim="#a9b694", lcd_line="#4c5641",
     lcd_trough="#3a4232", lcd_fill="#c9d6b3",
     src="#2c262c", src_fg="#e6e6e6", src_head="#b09aac", src_sel1="#c43a95", src_sel2="#97206f",
@@ -76,7 +81,7 @@ menu.chord-menu menuitem:hover check, menu.chord-menu menuitem:hover radio { col
 menu.chord-menu arrow { color: %(menu_fg)s; }
 
 /* the top bar: transport, volume, status display, view buttons, search */
-.chord-topbar { background-image: linear-gradient(to bottom, %(top1)s, %(top2)s); border-bottom: 1px solid %(line)s;
+.chord-topbar { background-image: %(topbar)s; border-bottom: 2px solid %(topbar_line)s;
   padding: 6px 10px; }
 .chord-topbar label { color: %(top_fg)s; }
 button.chord-round { border-radius: 99px; min-width: 30px; min-height: 30px; padding: 2px;
@@ -233,9 +238,10 @@ headerbar.chord-titlebar button.titlebutton.close:hover { background-color: #e81
   background-image: linear-gradient(to right, %(title)s 0%%, %(title)s 45%%, %(title2)s 100%%); background-color: %(title)s; color: %(title_fg)s;
   border-color: %(title)s; box-shadow: none; }
 .chord-own > .titlebar label, .chord-own headerbar.titlebar label, .chord-own headerbar label.title { color: %(title_fg)s; }
-.chord-own headerbar button.titlebutton, .chord-own .titlebar button.titlebutton { background-image: none; background-color: transparent;
-  border: none; box-shadow: none; color: %(title_fg)s; }
-.chord-own headerbar button.titlebutton:hover { background-color: alpha(%(title_fg)s, 0.12); }
+.chord-own headerbar button.titlebutton, .chord-own .titlebar button.titlebutton { background-image: none; background-color: %(winbtn)s;
+  border: none; box-shadow: none; color: %(title_fg)s; border-radius: 6px; margin: 4px 1px;
+  -gtk-icon-shadow: 0 1px 2px alpha(#000000, 0.35); }
+.chord-own headerbar button.titlebutton:hover { background-color: %(winbtn_hover)s; }
 .chord-own headerbar button.titlebutton image { color: %(title_fg)s; }
 .chord-dialog > .titlebar, .chord-dialog headerbar.titlebar { background-image: none; background-color: %(title)s; color: %(title_fg)s; }
 .chord-dialog headerbar.titlebar label, .chord-dialog headerbar button.titlebutton image { color: %(title_fg)s; }
