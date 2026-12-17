@@ -5,7 +5,9 @@ The light version is Solarpunk Dream: warm cream where it was grey, the title ba
 sunlight, the top bar sun-washed (gold fading to a pale wash of magenta). Polished classic (0.10): the
 status display is a backlit amber panel in both versions, the play button wears the magenta, and in
 the light version the source list is warm cream and a chosen row is a pale magenta wash (with a
-magenta bar in the source list) rather than a solid bar."""
+magenta bar in the source list) rather than a solid bar. The dark version is moonlit (1.1): the
+title bar runs from magenta into moonlight blue over a deep indigo top bar with a silver line, the
+display glows a cool blue-white, the source list is dusky indigo and a chosen row a lavender wash."""
 
 LIGHT = dict(
     accent="#b8187f", accent_dark="#8f1262", accent_fg="#ffffff",
@@ -28,21 +30,21 @@ LIGHT = dict(
 )
 DARK = dict(
     accent="#e04aad", accent_dark="#b52a8a", accent_fg="#ffffff",
-    bg="#2a2a2a", fg="#ececec", dim="#a6a6a6", line="#474747",
-    top1="#4a4a4a", top2="#2e2e2e", top_fg="#ececec", title="#a8237d", title_fg="#ffffff", title_hover="#c43a95", title2="#a8237d",
-    topbar="linear-gradient(to bottom, #4a4a4a, #2e2e2e)", topbar_line="#474747",
-    winbtn="transparent", winbtn_hover="alpha(#ffffff, 0.12)",
-    lcd1="#2e2617", lcd2="#1f190e", lcd_fg="#ffcf6b", lcd_dim="#d8a94a", lcd_line="#c98f22",
-    lcd_trough="#4a3d22", lcd_fill="#ffcf6b",
-    src="#2c262c", src_fg="#e6e6e6", src_head="#b09aac", src_sel1="#c43a95", src_sel2="#97206f",
-    src_pick="#97206f", src_pick_fg="#ffffff",
-    list="#1f1f1f", stripe="#2a2429", list_fg="#ececec", sel="#a8237d", sel_fg="#ffffff",
-    pick="#a8237d", pick_fg="#ffffff",
-    sel_dim="#4e2a44", head1="#3a3a3a", head2="#2f2f2f", head_fg="#ececec",
-    bottom1="#3a3a3a", bottom2="#2a2a2a", btn1="#4b4b4b", btn2="#363636", btn_fg="#ececec",
-    btn_line="#1c1c1c", hover="#3b2c37", entry="#1b1b1b", entry_fg="#ececec",
-    menu="#2f2f2f", menu_fg="#ececec", menu_hover="#a8237d", menu_hover_fg="#ffffff",
-    browse="#1f1f1f", grid="#232323", tip="#3a3a32", tip_fg="#f0f0e6", scroll="#6a6a6a",
+    bg="#22232f", fg="#ececec", dim="#a6a6a6", line="#3c4058",
+    top1="#2a2c3a", top2="#1f2130", top_fg="#e6e8f2", title="#a8237d", title_fg="#ffffff", title_hover="#c43a95", title2="#5b6a9a",
+    topbar="linear-gradient(to right, #2b3150 0%, #2a2d3c 55%, #3a2a3a 100%)", topbar_line="#9fb0d6",
+    winbtn="alpha(#a8237d, 0.45)", winbtn_hover="alpha(#a8237d, 0.75)",
+    lcd1="#141a2e", lcd2="#0d1120", lcd_fg="#d6e2ff", lcd_dim="#9fb0d6", lcd_line="#6f82b8",
+    lcd_trough="#2a3352", lcd_fill="#c9d6f5",
+    src="#232539", src_fg="#e6e8f2", src_head="#9fb0d6", src_sel1="#c43a95", src_sel2="#97206f",
+    src_pick="#3e2f52", src_pick_fg="#f3d6ec",
+    list="#1c1d26", stripe="#22232f", list_fg="#e6e8f2", sel="#a8237d", sel_fg="#ffffff",
+    pick="#3e2f52", pick_fg="#f3d6ec",
+    sel_dim="#4e2a44", head1="#2c2e3e", head2="#24263a", head_fg="#b9c6e6",
+    bottom1="#2a2c3a", bottom2="#1f2130", btn1="#3a3d4c", btn2="#2c2f3e", btn_fg="#ececec",
+    btn_line="#14151d", hover="#2f2a40", entry="#171821", entry_fg="#ececec",
+    menu="#262838", menu_fg="#ececec", menu_hover="#a8237d", menu_hover_fg="#ffffff",
+    browse="#1c1d26", grid="#1e1f2a", tip="#3a3a32", tip_fg="#f0f0e6", scroll="#6a6a6a",
     star="#e0e0e0", star_off="#5a5a5a", badge="#7d5872", badge_fg="#ffffff", vis="#000000",
 )
 
