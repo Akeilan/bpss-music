@@ -2,8 +2,10 @@
 display in the middle, the blue-grey source list, striped song lists — in a light and a dark
 version. Every colour is set here so the desktop theme never shows through (X2-01).
 The light version is Solarpunk Dream: warm cream where it was grey, the title bar warming toward
-sunlight, the top bar sun-washed (gold fading to a pale wash of magenta), the magenta and the green
-display as they were."""
+sunlight, the top bar sun-washed (gold fading to a pale wash of magenta). Polished classic (0.10): the
+status display is a backlit amber panel in both versions, the play button wears the magenta, and in
+the light version the source list is warm cream and a chosen row is a pale magenta wash (with a
+magenta bar in the source list) rather than a solid bar."""
 
 LIGHT = dict(
     accent="#b8187f", accent_dark="#8f1262", accent_fg="#ffffff",
@@ -11,11 +13,13 @@ LIGHT = dict(
     top1="#f4eedc", top2="#d9cda8", top_fg="#262626", title="#b8187f", title_fg="#ffffff", title_hover="#d23c9c", title2="#d87165",
     topbar="linear-gradient(to right, #f6e3a8 0%, #eef0cf 55%, #f5dcea 100%)", topbar_line="#c98f22",
     winbtn="alpha(#b8187f, 0.45)", winbtn_hover="alpha(#b8187f, 0.75)",
-    lcd1="#f3f4ea", lcd2="#dfe3d0", lcd_fg="#1e2316", lcd_dim="#525a44", lcd_line="#8f9a7c",
-    lcd_trough="#c3c9b1", lcd_fill="#59634a",
-    src="#ece4d8", src_fg="#1e1e1e", src_head="#77687a", src_sel1="#d23c9c", src_sel2="#b0177a",
-    list="#ffffff", stripe="#faf5ec", list_fg="#1e1e1e", sel="#b8187f", sel_fg="#ffffff",
-    sel_dim="#efcde3", head1="#faf6ea", head2="#ece4cc", head_fg="#262626",
+    lcd1="#2e2617", lcd2="#1f190e", lcd_fg="#ffcf6b", lcd_dim="#d8a94a", lcd_line="#c98f22",
+    lcd_trough="#4a3d22", lcd_fill="#ffcf6b",
+    src="#f6efd9", src_fg="#2e261a", src_head="#9a7a2a", src_sel1="#d23c9c", src_sel2="#b0177a",
+    src_pick="#f1d2e4", src_pick_fg="#7a0f52",
+    list="#fffdf6", stripe="#faf4e4", list_fg="#2e261a", sel="#b8187f", sel_fg="#ffffff",
+    pick="#f6dce9", pick_fg="#7a0f52",
+    sel_dim="#efcde3", head1="#fdf9ee", head2="#f3ead0", head_fg="#8a6a1f",
     bottom1="#ebe3cb", bottom2="#d6caa6", btn1="#fdfaf1", btn2="#e8dfc4", btn_fg="#262626",
     btn_line="#a99b74", hover="#f7e8f2", entry="#ffffff", entry_fg="#1e1e1e",
     menu="#faf6ea", menu_fg="#1e1e1e", menu_hover="#b8187f", menu_hover_fg="#ffffff",
@@ -28,10 +32,12 @@ DARK = dict(
     top1="#4a4a4a", top2="#2e2e2e", top_fg="#ececec", title="#a8237d", title_fg="#ffffff", title_hover="#c43a95", title2="#a8237d",
     topbar="linear-gradient(to bottom, #4a4a4a, #2e2e2e)", topbar_line="#474747",
     winbtn="transparent", winbtn_hover="alpha(#ffffff, 0.12)",
-    lcd1="#20251c", lcd2="#171b13", lcd_fg="#e3edd2", lcd_dim="#a9b694", lcd_line="#4c5641",
-    lcd_trough="#3a4232", lcd_fill="#c9d6b3",
+    lcd1="#2e2617", lcd2="#1f190e", lcd_fg="#ffcf6b", lcd_dim="#d8a94a", lcd_line="#c98f22",
+    lcd_trough="#4a3d22", lcd_fill="#ffcf6b",
     src="#2c262c", src_fg="#e6e6e6", src_head="#b09aac", src_sel1="#c43a95", src_sel2="#97206f",
+    src_pick="#97206f", src_pick_fg="#ffffff",
     list="#1f1f1f", stripe="#2a2429", list_fg="#ececec", sel="#a8237d", sel_fg="#ffffff",
+    pick="#a8237d", pick_fg="#ffffff",
     sel_dim="#4e2a44", head1="#3a3a3a", head2="#2f2f2f", head_fg="#ececec",
     bottom1="#3a3a3a", bottom2="#2a2a2a", btn1="#4b4b4b", btn2="#363636", btn_fg="#ececec",
     btn_line="#1c1c1c", hover="#3b2c37", entry="#1b1b1b", entry_fg="#ececec",
@@ -87,7 +93,11 @@ menu.chord-menu arrow { color: %(menu_fg)s; }
 button.chord-round { border-radius: 99px; min-width: 30px; min-height: 30px; padding: 2px;
   background-image: linear-gradient(to bottom, %(btn1)s, %(btn2)s); background-color: %(btn2)s; color: %(btn_fg)s;
   border: 1px solid %(btn_line)s; box-shadow: none; text-shadow: none; }
-button.chord-round.big { min-width: 38px; min-height: 38px; }
+button.chord-round.big { min-width: 38px; min-height: 38px; background-image: none; background-color: %(accent)s;
+  border-color: %(accent_dark)s; }
+button.chord-round.big:hover { background-image: none; background-color: %(src_sel1)s; }
+button.chord-round.big:active { background-image: none; background-color: %(accent_dark)s; }
+button.chord-round.big image { color: %(accent_fg)s; }
 button.chord-round:hover { background-image: linear-gradient(to bottom, %(btn1)s, %(btn1)s); }
 button.chord-round:active { background-image: linear-gradient(to bottom, %(btn2)s, %(btn1)s); }
 button.chord-round image, button.chord-flat image, button.chord-seg image { color: %(btn_fg)s; }
@@ -109,16 +119,17 @@ button.chord-flat label { color: %(fg)s; }
 .chord-own scale marks, .chord-own scale value, .chord-own scale label { color: %(dim)s; }
 .chord-lcd { background-image: linear-gradient(to bottom, %(lcd1)s, %(lcd2)s); background-color: %(lcd2)s;
   border: 1px solid %(lcd_line)s; border-radius: 5px; padding: 3px 10px; min-height: 46px;
-  box-shadow: inset 0 1px 2px alpha(black, 0.18); }
-.chord-lcd label { color: %(lcd_fg)s; }
+  box-shadow: inset 0 1px 3px alpha(black, 0.55), inset 0 0 10px alpha(#ffb000, 0.12); }
+.chord-lcd label { color: %(lcd_fg)s; font-family: "DejaVu Sans Mono", "Liberation Mono", monospace; }
 .chord-lcd label.chord-lcd-sub, .chord-lcd label.chord-lcd-time { color: %(lcd_dim)s; font-size: 8.5pt; }
-.chord-lcd label.chord-lcd-title { font-weight: bold; }
+.chord-lcd label.chord-lcd-title { font-weight: bold; letter-spacing: 1px; }
 .chord-lcd label.chord-lcd-logo { font-size: 14pt; font-weight: bold; color: %(lcd_dim)s; }
-.chord-lcd scale trough { background-color: %(lcd_trough)s; border: 1px solid %(lcd_line)s; min-height: 5px; border-radius: 0; }
-.chord-lcd scale highlight { background-color: %(lcd_fill)s; border: none; border-radius: 0; }
+.chord-lcd scale trough { background-color: %(lcd_trough)s; border: none; min-height: 4px; border-radius: 2px; }
+.chord-lcd scale highlight { background-color: %(lcd_fill)s; border: none; border-radius: 2px; }
 .chord-lcd scale slider { background-image: none; background-color: %(lcd_fg)s; border: none; min-width: 7px; min-height: 9px;
   border-radius: 1px; margin: -3px; }
 .chord-lcd button.chord-flat image { color: %(lcd_fg)s; }
+.chord-own .chord-lcd button.chord-flat label { color: %(lcd_dim)s; }
 .chord-lcd button.chord-flat:hover { background-color: alpha(%(lcd_fg)s, 0.12); }
 
 /* entries everywhere */
@@ -136,19 +147,19 @@ button.chord-flat label { color: %(fg)s; }
 
 /* source list */
 .chord-source, .chord-source.view { background-color: %(src)s; color: %(src_fg)s; }
-.chord-source.view:selected, .chord-source.view:selected:focus { background-image: linear-gradient(to bottom, %(src_sel1)s, %(src_sel2)s);
-  background-color: %(src_sel2)s; color: %(sel_fg)s; }
+.chord-source.view:selected, .chord-source.view:selected:focus {
+  background-image: linear-gradient(to right, %(accent)s 3px, %(src_pick)s 3px); background-color: %(src_pick)s; color: %(src_pick_fg)s; }
 .chord-art-pane { background-color: %(src)s; border-top: 1px solid %(line)s; }
 .chord-art-pane label { color: %(src_head)s; }
 
 /* song lists, browser, grids */
 .chord-own treeview.view, .chord-dialog treeview.view, popover.chord-pop treeview.view { background-color: %(list)s; color: %(list_fg)s; }
 .chord-own treeview.view:selected, .chord-own treeview.view:selected:focus,
-.chord-dialog treeview.view:selected, .chord-dialog treeview.view:selected:focus { background-color: %(sel)s; color: %(sel_fg)s; }
+.chord-dialog treeview.view:selected, .chord-dialog treeview.view:selected:focus { background-color: %(pick)s; color: %(pick_fg)s; }
 .chord-dialog treeview.view header button { background-image: none; background-color: %(head2)s; color: %(head_fg)s; border: none;
   border-bottom: 1px solid %(line)s; box-shadow: none; }
 .chord-dialog treeview.view header button label { color: %(head_fg)s; }
-.chord-own treeview.view.chord-source:selected { background-color: %(src_sel2)s; }
+.chord-own treeview.view.chord-source:selected { background-color: %(src_pick)s; color: %(src_pick_fg)s; }
 .chord-own treeview.view header button { background-image: linear-gradient(to bottom, %(head1)s, %(head2)s);
   background-color: %(head2)s; color: %(head_fg)s; border: none; border-right: 1px solid %(line)s; border-bottom: 1px solid %(line)s;
   box-shadow: none; padding: 1px 6px; text-shadow: none; }

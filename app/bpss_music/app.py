@@ -581,6 +581,8 @@ class Playback:
             pass
 
     def restore_session(self):
+        if self.now is not None and self.engine.state in ("playing", "paused"):
+            return False        # something chosen already (a file opened with Music) wins
         try:
             d = json.loads(self.lib.get("session") or "null")
         except ValueError:
@@ -636,6 +638,8 @@ class ChordApp(Gtk.Application):
         GLib.set_prgname(APP_ID)
         self.win = None
         self.pending_open = []
+        # started to play files (Open With, a double-click): the last session isn't put back over them
+        self.opened_files = False
 
     def do_startup(self):
         Gtk.Application.do_startup(self)
@@ -734,6 +738,7 @@ class ChordApp(Gtk.Application):
         self.win.present()
 
     def do_open(self, files, n, hint):
+        self.opened_files = True
         self.do_activate()
         paths = [f.get_path() for f in files if f.get_path()]
         uris = [f.get_uri() for f in files if not f.get_path()]

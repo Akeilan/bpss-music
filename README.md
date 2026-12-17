@@ -4,6 +4,20 @@ A music player for Zorin OS and Linux Mint: your music library, your movies, TV 
 videos, internet radio and podcasts. Part of the Basic Productivity Software Suite (BPSS). The
 package and command are `bpss-music`.
 
+## What's new in 1.0
+
+- **Polished classic**, the Standard look made over: the status display is a backlit amber panel,
+  the play button wears Music Player's magenta, and a song without artwork shows a record on
+  magenta and gold. In the light version the source list is warm cream and a chosen row is a pale
+  magenta wash rather than a solid bar.
+- **Open With plays your file.** Opening a song with Music Player (Open With, a double-click)
+  plays that song; before, putting back the last session replaced it a moment later. An ordinary
+  start still puts your last song back, paused.
+- **Sound Check keeps a song's level.** A level read from a song's tags while Music Player was
+  measuring that song in the background was overwritten by the measurement; now it stays.
+- Since 0.7: the Solarpunk Dream look (0.8: the title bar warming toward gold) and the sun-washed
+  top bar with clearer window buttons (0.9).
+
 ## What's new in 0.7
 
 - New name: **Music Player** (`bpss-music`). The first start copies your settings, passcodes,
