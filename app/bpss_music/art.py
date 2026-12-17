@@ -110,9 +110,9 @@ def placeholder(size, dark=False):
     from gi.repository import Gdk
     s = cairo.ImageSurface(cairo.FORMAT_ARGB32, size, size)
     cr = cairo.Context(s)
-    # magenta into gold (the app's colour into Solarpunk Dream's), a record with a label on it
+    # magenta into gold (into moonlit indigo when dark), a record with a label on it
     g = cairo.LinearGradient(0, 0, size, size)
-    a, b = ((0.42, 0.07, 0.29), (0.45, 0.30, 0.10)) if dark else ((0.72, 0.09, 0.50), (0.89, 0.65, 0.29))
+    a, b = ((0.42, 0.07, 0.29), (0.17, 0.20, 0.33)) if dark else ((0.72, 0.09, 0.50), (0.89, 0.65, 0.29))
     g.add_color_stop_rgb(0, *a)
     g.add_color_stop_rgb(1, *b)
     cr.set_source(g)
@@ -127,7 +127,7 @@ def placeholder(size, dark=False):
     for r in (4.9, 4.2, 3.5):
         cr.arc(8, 8, r, 0, 6.3)
         cr.stroke()
-    cr.set_source_rgba(1.0, 0.81, 0.42, 0.95)
+    cr.set_source_rgba(*((0.79, 0.84, 0.96, 0.95) if dark else (1.0, 0.81, 0.42, 0.95)))
     cr.arc(8, 8, 1.9, 0, 6.3)
     cr.fill()
     cr.set_source_rgba(0.10, 0.07, 0.05, 0.9)

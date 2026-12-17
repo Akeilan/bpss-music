@@ -4,6 +4,14 @@ A music player for Zorin OS and Linux Mint: your music library, your movies, TV 
 videos, internet radio and podcasts. Part of the Basic Productivity Software Suite (BPSS). The
 package and command are `bpss-music`.
 
+## What's new in 1.1
+
+- **Moonlit dark version**, the night to the light version's sunlight: the title bar runs from
+  magenta into moonlight blue over a deep indigo top bar with a silver line, the status display
+  glows a cool blue-white, the source list is dusky indigo, a chosen row is a soft lavender wash
+  (with a magenta bar in the source list), and a song without artwork shows a record on magenta
+  and indigo.
+
 ## What's new in 1.0
 
 - **Polished classic**, the Standard look made over: the status display is a backlit amber panel,
