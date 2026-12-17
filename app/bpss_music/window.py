@@ -292,7 +292,8 @@ class Window(Gtk.ApplicationWindow):
         self.watcher = watcher.Watcher(self.lib, on_change=lambda: None)
         if not os.environ.get("BPSS_MUSIC_NO_SCAN"):
             GLib.timeout_add(1500, lambda: (self.watcher.watch(self.music_roots() + self.video_roots()), False)[1])
-        if self.settings.get("resume", True) and not os.environ.get("BPSS_MUSIC_NO_RESUME"):
+        if self.settings.get("resume", True) and not os.environ.get("BPSS_MUSIC_NO_RESUME") \
+                and not self.app.opened_files:
             GLib.idle_add(lambda: (self.app.playback.restore_session(), False)[1])
         if self.settings.get("look") == "classic":
             GLib.idle_add(lambda: (self.run("look:classic"), False)[1])

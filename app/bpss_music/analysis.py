@@ -60,8 +60,11 @@ class Analyser:
                         g = measure(r["path"])
                     except Exception:       # noqa: BLE001
                         g = None
+                    # only a song still without a level: one set while this one was measured (from its
+                    # tags, or by hand) keeps that level
                     with self.lib.lock:
-                        self.lib.db.execute("update tracks set rg_track=?, rg_measured=1 where id=?", (g, r["id"]))
+                        self.lib.db.execute("update tracks set rg_track=?, rg_measured=1 where id=? and rg_track is null",
+                                            (g, r["id"]))
                         self.lib.db.commit()
                     self.count += 1
         finally:
