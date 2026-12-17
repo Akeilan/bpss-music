@@ -1,26 +1,28 @@
 """Music Player's look (C3-08): a classic desktop music-player window — brushed-grey top bar, the status
 display in the middle, the blue-grey source list, striped song lists — in a light and a dark
-version. Every colour is set here so the desktop theme never shows through (X2-01)."""
+version. Every colour is set here so the desktop theme never shows through (X2-01).
+The light version is Solarpunk Dream: warm cream where it was grey, the title bar warming toward
+sunlight, the magenta and the green display as they were."""
 
 LIGHT = dict(
     accent="#b8187f", accent_dark="#8f1262", accent_fg="#ffffff",
-    bg="#e8e8e8", fg="#1e1e1e", dim="#5f5f5f", line="#b5b5b5",
-    top1="#e4e4e4", top2="#b9b9b9", top_fg="#262626", title="#b8187f", title_fg="#ffffff", title_hover="#d23c9c",
+    bg="#eee7d3", fg="#1e1e1e", dim="#5f5f5f", line="#c9bd98",
+    top1="#f4eedc", top2="#d9cda8", top_fg="#262626", title="#b8187f", title_fg="#ffffff", title_hover="#d23c9c", title2="#d87165",
     lcd1="#f3f4ea", lcd2="#dfe3d0", lcd_fg="#1e2316", lcd_dim="#525a44", lcd_line="#8f9a7c",
     lcd_trough="#c3c9b1", lcd_fill="#59634a",
-    src="#e6e0e6", src_fg="#1e1e1e", src_head="#77687a", src_sel1="#d23c9c", src_sel2="#b0177a",
-    list="#ffffff", stripe="#f8f0f5", list_fg="#1e1e1e", sel="#b8187f", sel_fg="#ffffff",
-    sel_dim="#efcde3", head1="#f7f7f7", head2="#e3e3e3", head_fg="#262626",
-    bottom1="#dcdcdc", bottom2="#bdbdbd", btn1="#fbfbfb", btn2="#dadada", btn_fg="#262626",
-    btn_line="#9a9a9a", hover="#f7e8f2", entry="#ffffff", entry_fg="#1e1e1e",
-    menu="#f7f7f7", menu_fg="#1e1e1e", menu_hover="#b8187f", menu_hover_fg="#ffffff",
-    browse="#ffffff", grid="#f5f5f5", tip="#fffbe6", tip_fg="#1e1e1e", scroll="#9c9c9c",
+    src="#ece4d8", src_fg="#1e1e1e", src_head="#77687a", src_sel1="#d23c9c", src_sel2="#b0177a",
+    list="#ffffff", stripe="#faf5ec", list_fg="#1e1e1e", sel="#b8187f", sel_fg="#ffffff",
+    sel_dim="#efcde3", head1="#faf6ea", head2="#ece4cc", head_fg="#262626",
+    bottom1="#ebe3cb", bottom2="#d6caa6", btn1="#fdfaf1", btn2="#e8dfc4", btn_fg="#262626",
+    btn_line="#a99b74", hover="#f7e8f2", entry="#ffffff", entry_fg="#1e1e1e",
+    menu="#faf6ea", menu_fg="#1e1e1e", menu_hover="#b8187f", menu_hover_fg="#ffffff",
+    browse="#ffffff", grid="#f7f2e4", tip="#fffbe6", tip_fg="#1e1e1e", scroll="#9c9c9c",
     star="#4a4a4a", star_off="#c4c4c4", badge="#a0708f", badge_fg="#ffffff", vis="#000000",
 )
 DARK = dict(
     accent="#e04aad", accent_dark="#b52a8a", accent_fg="#ffffff",
     bg="#2a2a2a", fg="#ececec", dim="#a6a6a6", line="#474747",
-    top1="#4a4a4a", top2="#2e2e2e", top_fg="#ececec", title="#a8237d", title_fg="#ffffff", title_hover="#c43a95",
+    top1="#4a4a4a", top2="#2e2e2e", top_fg="#ececec", title="#a8237d", title_fg="#ffffff", title_hover="#c43a95", title2="#a8237d",
     lcd1="#20251c", lcd2="#171b13", lcd_fg="#e3edd2", lcd_dim="#a9b694", lcd_line="#4c5641",
     lcd_trough="#3a4232", lcd_fill="#c9d6b3",
     src="#2c262c", src_fg="#e6e6e6", src_head="#b09aac", src_sel1="#c43a95", src_sel2="#97206f",
@@ -228,7 +230,7 @@ headerbar.chord-titlebar { min-height: 30px; padding: 0 4px; border-radius: 0; }
 headerbar.chord-titlebar label.title { font-weight: normal; }
 headerbar.chord-titlebar button.titlebutton.close:hover { background-color: #e81123; }
 .chord-own > .titlebar, .chord-own headerbar.titlebar, .chord-own > headerbar {
-  background-image: linear-gradient(to bottom, %(title)s, %(title)s); background-color: %(title)s; color: %(title_fg)s;
+  background-image: linear-gradient(to right, %(title)s 0%%, %(title)s 45%%, %(title2)s 100%%); background-color: %(title)s; color: %(title_fg)s;
   border-color: %(title)s; box-shadow: none; }
 .chord-own > .titlebar label, .chord-own headerbar.titlebar label, .chord-own headerbar label.title { color: %(title_fg)s; }
 .chord-own headerbar button.titlebutton, .chord-own .titlebar button.titlebutton { background-image: none; background-color: transparent;
