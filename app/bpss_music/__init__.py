@@ -1,5 +1,5 @@
 """Music Player: a music player with a library, internet radio and
 podcasts."""
-VERSION = "1.1.1"
+VERSION = "1.1.2"
 APP_NAME = "Music Player"
 APP_ID = "org.bpss.Music"
