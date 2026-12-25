@@ -185,6 +185,14 @@ def _date(s):
 ATOM_NS = "http://www.w3.org/2005/Atom"
 
 
+def _web(url):
+    try:
+        net.check_web(url)
+        return True
+    except net.NotWeb:
+        return False
+
+
 def _xml(data):
     """The feed's XML, forgiving what real feeds get wrong: blank lines before the declaration and
     a bare & in a title (C8-32)."""
@@ -210,13 +218,15 @@ def _parse_atom(root, base):
     link = next((l.get("href") for l in root.findall("a:link", a) if l.get("rel", "alternate") == "alternate"), "")
     icon = text(root, "a:logo") or text(root, "a:icon")
     show = {"title": text(root, "a:title"), "author": text(root, "a:author/a:name"),
-            "description": text(root, "a:subtitle"), "artwork": icon, "link": link or "", "genre": ""}
+            "description": text(root, "a:subtitle"), "artwork": icon if _web(icon) else "", "link": link or "", "genre": ""}
     eps = []
     for en in root.findall("a:entry", a):
         enc = next((l for l in en.findall("a:link", a) if l.get("rel") == "enclosure"), None)
         if enc is None or not enc.get("href"):
             continue
         url = urljoin(base, enc.get("href")) if base else enc.get("href")
+        if not _web(url):
+            continue        # an episode only from the web, never a file on this computer (SR-67)
         eps.append({"guid": text(en, "a:id") or url, "title": text(en, "a:title"),
                     "published": _date(text(en, "a:published") or text(en, "a:updated")), "duration": 0.0,
                     "url": url, "mime": enc.get("type") or "",
@@ -243,6 +253,8 @@ def parse_feed(data, base=None):
     show = {"title": _text(ch, "title"), "author": _text(ch, "itunes:author", ns) or _text(ch, "managingEditor"),
             "description": _text(ch, "description") or _text(ch, "itunes:summary", ns), "artwork": art or "",
             "link": _text(ch, "link"), "genre": cat.get("text") if cat is not None else ""}
+    if not _web(show["artwork"]):
+        show["artwork"] = ""
     eps = []
     seen_guids = set()
     for it in ch.findall("item"):
@@ -250,6 +262,8 @@ def parse_feed(data, base=None):
         if enc is None or not enc.get("url"):
             continue
         url = urljoin(base, enc.get("url")) if base else enc.get("url")
+        if not _web(url):
+            continue        # an episode only from the web, never a file on this computer (SR-67)
         guid = _text(it, "guid") or url
         if guid in seen_guids:
             guid = "%s#%s" % (guid, url)        # a feed that repeats one guid keeps every episode
@@ -302,7 +316,9 @@ class Podcasts:
         return r[0] if r else None
 
     def subscribe(self, feed, data=None):
-        """Subscribe to a feed (fetching it unless data is given); returns the show's id."""
+        """Subscribe to a feed (fetching it unless data is given); returns the show's id. Only a
+        web address (http, https) is taken (SR-67)."""
+        net.check_web(feed)
         if data is None:
             data, moved = net.fetch(feed)
             feed = moved or feed            # a feed that has moved is kept at its new address (C8-32)
