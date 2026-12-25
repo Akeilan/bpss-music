@@ -184,10 +184,29 @@ def dest_path(folder, info, n, fmt):
     return os.path.join(d, lead + title + ext)
 
 
+def free_path(dest):
+    """dest, or "<name> (2).<ext>", "(3)"… when a file (or one being made) already has that name,
+    so one import never writes over another (SR-43)."""
+    from .organize import fit, NAME_BYTES
+    if not (os.path.lexists(dest) or os.path.lexists(dest + ".part")):
+        return dest
+    d, name = os.path.split(dest)
+    base, ext = os.path.splitext(name)
+    k = 2
+    while True:
+        tail = " (%d)" % k
+        cand = os.path.join(d, fit(base, NAME_BYTES - len((tail + ext + ".part").encode("utf-8"))) + tail + ext)
+        if not (os.path.lexists(cand) or os.path.lexists(cand + ".part")):
+            return cand
+        k += 1
+
+
 def rip(device, track, dest, fmt="AAC", kbps=256, progress=None, stop=None):
-    """Import one track to dest. progress(fraction)."""
+    """Import one track to dest, numbered when that name is taken; returns the path it went to.
+    progress(fraction)."""
     ext, enc = FORMATS[fmt]
     os.makedirs(os.path.dirname(dest), exist_ok=True)
+    dest = free_path(dest)
     pipe = Gst.Pipeline.new("rip")
     src = _src(device, track)
     rest = Gst.parse_bin_from_description("audioconvert ! audioresample ! " + enc.format(kbps=kbps) + " ! filesink name=out", True)
