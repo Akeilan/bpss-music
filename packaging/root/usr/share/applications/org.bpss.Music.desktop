@@ -1,6 +1,6 @@
 [Desktop Entry]
 Type=Application
-Name=Music Player
+Name=BPSS Music Player
 GenericName=Music Player
 Comment=Part of the Basic Productivity Software Suite
 Exec=bpss-music %U
