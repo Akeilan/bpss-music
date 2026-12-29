@@ -10,7 +10,12 @@ import os
 import time
 
 import cairo
-from gi.repository import Gdk, GLib, Gtk, Pango, PangoCairo
+import gi
+
+gi.require_version("Gdk", "3.0")
+gi.require_version("Gtk", "3.0")
+gi.require_version("PangoCairo", "1.0")
+from gi.repository import Gdk, GLib, Gtk, Pango, PangoCairo  # noqa: E402
 
 from . import skin as skinmod
 from . import views

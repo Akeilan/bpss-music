@@ -622,7 +622,7 @@ class InfoDialog(Dialog):
                 try:
                     v = 0.0
                     for p in parts:
-                        v = v * 60 + float(p)
+                        v = v * 60 + float(p.strip().replace(",", "."))
                     return v
                 except ValueError:
                     return 0.0

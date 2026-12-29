@@ -238,7 +238,8 @@ class Share:
                 from . import tags
                 data, mime = None, "image/jpeg"
                 try:
-                    a = tags.artwork(share.path_of(int(tid)) or "") if share.path_of(int(tid)) else None
+                    p = share.path_of(int(tid))
+                    a = tags.artwork(p) if p else None
                     data, mime = (a[0], a[1] or mime) if a else (None, mime)
                 except Exception:                 # noqa: BLE001
                     data = None
@@ -248,7 +249,8 @@ class Share:
                 self.send_header("Content-Type", mime)
                 self.send_header("Content-Length", str(len(data)))
                 self.end_headers()
-                self.wfile.write(data)
+                if self.command != "HEAD":
+                    self.wfile.write(data)
                 return None
 
             def _stream(self, tid):
@@ -371,12 +373,13 @@ class Remote:
         return "http://%s:%d" % (self.host, self.port)
 
     def _get(self, path, timeout=20):
+        from . import net
         h = {"User-Agent": AGENT}
         if self.passcode:
             h[PASS_HEADER] = self.passcode
         req = urllib.request.Request(self.base + path, headers=h)
         with urllib.request.urlopen(req, timeout=timeout) as r:
-            return r.read()
+            return net._read_capped(r, 50 * 1000 * 1000)
 
     def _json(self, path, timeout=20):
         return json.loads(self._get(path, timeout).decode("utf-8", "replace"))

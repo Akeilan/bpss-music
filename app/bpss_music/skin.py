@@ -10,7 +10,23 @@ import os
 import zipfile
 
 import cairo
-from gi.repository import Gdk, GdkPixbuf, GLib
+import gi
+
+gi.require_version("Gdk", "3.0")
+gi.require_version("GdkPixbuf", "2.0")
+from gi.repository import Gdk, GdkPixbuf, GLib  # noqa: E402
+
+MAX_SHEET_BYTES = 16 << 20
+MAX_TEXT_BYTES = 1 << 20
+MAX_CURSOR_BYTES = 1 << 20
+
+
+def _read_capped(z, name, limit):
+    with z.open(name) as f:
+        data = f.read(limit + 1)
+    if len(data) > limit:
+        raise ValueError("skin entry %r exceeds %d bytes" % (name, limit))
+    return data
 
 SHEETS = ("main", "titlebar", "cbuttons", "numbers", "playpaus", "monoster", "posbar", "volume", "balance",
           "shufrep", "eqmain", "pledit", "text")
@@ -81,14 +97,18 @@ def load_wsz(path):
             n = names.get(sheet + ".bmp") or names.get(sheet + ".png")
             if n:
                 try:
-                    sk.sheets[sheet] = _surface_from_bytes(z.read(n))
+                    sk.sheets[sheet] = _surface_from_bytes(_read_capped(z, n, MAX_SHEET_BYTES))
                 except (GLib.Error, Exception):      # noqa: BLE001 — a damaged picture: keep the Classic view's
                     pass
         if "text" in sk.sheets:
             sk.text_font = "text"
         if "viscolor.txt" in names:
             cols = []
-            for line in z.read(names["viscolor.txt"]).decode("latin-1").splitlines():
+            try:
+                vis_raw = _read_capped(z, names["viscolor.txt"], MAX_TEXT_BYTES)
+            except ValueError:
+                vis_raw = b""
+            for line in vis_raw.decode("latin-1").splitlines():
                 parts = [p for p in line.split("//")[0].replace(",", " ").split() if p.strip()]
                 if len(parts) >= 3:
                     try:
@@ -98,14 +118,24 @@ def load_wsz(path):
             if len(cols) >= 24:
                 sk.vis = cols[:24]
         if "region.txt" in names:
-            sk.regions = parse_region(z.read(names["region.txt"]).decode("latin-1"))
+            try:
+                sk.regions = parse_region(_read_capped(z, names["region.txt"], MAX_TEXT_BYTES).decode("latin-1"))
+            except ValueError:
+                pass
         for n, full in names.items():
             if n.endswith(".cur"):
-                cur = _cursor(z.read(full))
+                try:
+                    cur = _cursor(_read_capped(z, full, MAX_CURSOR_BYTES))
+                except ValueError:
+                    cur = None
                 if cur:
                     sk.cursors[n[:-4]] = cur
         if "pledit.txt" in names:
-            for line in z.read(names["pledit.txt"]).decode("latin-1").splitlines():
+            try:
+                pl_raw = _read_capped(z, names["pledit.txt"], MAX_TEXT_BYTES)
+            except ValueError:
+                pl_raw = b""
+            for line in pl_raw.decode("latin-1").splitlines():
                 if "=" not in line:
                     continue
                 k, v = line.split("=", 1)

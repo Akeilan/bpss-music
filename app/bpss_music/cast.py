@@ -11,7 +11,7 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 
-from . import VERSION
+from . import VERSION, net
 
 SSDP_ADDR = "239.255.255.250"
 SSDP_PORT = 1900
@@ -104,9 +104,12 @@ def _text(node, tag):
 def describe(location, timeout=3.0):
     """What a renderer says about itself: its name and how to drive it."""
     try:
+        net.check_web(location)
         req = urllib.request.Request(location, headers={"User-Agent": AGENT})
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            xml = r.read()
+        opener = urllib.request.build_opener(net._Redirects())
+        with opener.open(req, timeout=timeout) as r:
+            net.check_web(r.geturl())
+            xml = net._read_capped(r, 1_000_000)
     except (urllib.error.URLError, OSError, ValueError):
         return None
     try:
@@ -181,8 +184,11 @@ def soap(control_url, service, action, args, timeout=5.0):
                  "User-Agent": AGENT},
     )
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            data = r.read()
+        net.check_web(control_url)
+        opener = urllib.request.build_opener(net._Redirects())
+        with opener.open(req, timeout=timeout) as r:
+            net.check_web(r.geturl())
+            data = net._read_capped(r, 1_000_000)
     except (urllib.error.URLError, OSError, ValueError):
         return None
     try:

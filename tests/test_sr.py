@@ -76,6 +76,65 @@ check(nxt != long and nxt.endswith(" (2).flac") and len((os.path.basename(nxt) +
       "SR-43: a numbered long name still fits, with its .part", (os.path.basename(nxt)[-20:], len(os.path.basename(nxt).encode())))
 check(cd.free_path(os.path.join(media, "new.flac")) == os.path.join(media, "new.flac"), "SR-43: a free name stays as it is")
 
+# ---------------------------------------------------------------- stress-test hardening
+from bpss_music import cast, library as libmod, podcasts, radio, sharing, skin  # noqa: E402
+import http.client  # noqa: E402
+import zipfile  # noqa: E402
+
+secret_xml = os.path.join(TMP, "device.xml")
+with open(secret_xml, "w") as f:
+    f.write('<root><friendlyName>SECRET</friendlyName><service><serviceType>urn:schemas-upnp-org:service:AVTransport:1</serviceType><controlURL>/av</controlURL></service></root>')
+check(cast.describe("file://" + secret_xml) is None, "cast.describe refuses file:// URLs")
+check(cast.soap("file://" + secret_xml, cast.AVTRANSPORT, "Play", []) is None, "cast.soap refuses file:// URLs")
+
+try:
+    radio.resolve("file://" + secret_xml, look_inside=False)
+    res_ok = True
+except Exception:
+    res_ok = False
+check(res_ok and radio.resolve("file://" + secret_xml, look_inside=True) == "file://" + secret_xml,
+      "radio.resolve skips non-web URLs")
+
+zp = os.path.join(TMP, "bomb.wsz")
+with zipfile.ZipFile(zp, "w", compression=zipfile.ZIP_DEFLATED) as z:
+    z.writestr("viscolor.txt", b"0 0 0\n" * 400000)  # > 1 MiB uncompressed
+with zipfile.ZipFile(zp) as z:
+    try:
+        skin._read_capped(z, "viscolor.txt", skin.MAX_TEXT_BYTES)
+        capped = False
+    except ValueError:
+        capped = True
+check(capped, "skin._read_capped refuses oversized .wsz entries")
+
+sk = skin.load_wsz(zp)
+check(sk.vis == skin.own_skin().vis, "skin.load_wsz ignores oversized viscolor.txt safely")
+
+lib = libmod.Library(os.path.join(TMP, "lib.db"))
+pods = podcasts.Podcasts(lib, os.path.join(TMP, "pods"))
+pid = pods.subscribe("https://example.invalid/feed.xml",
+                     data=b'<rss><channel><title>T</title><item><title>E</title><guid>g1</guid><enclosure url="https://example.invalid/ep.mp3#foo.exe" type="audio/mpeg"/></item></channel></rss>')
+ep = pods.episodes(pid)[0]
+check(pods.file_for(ep).endswith(".mp3"), "podcasts.file_for ignores URL fragment in extension", pods.file_for(ep))
+
+# HEAD /bpss/art/<id> returns headers with no body
+art_song = os.path.join(TMP, "art.flac")
+mkaudio.tone(art_song, 1.0, 440)
+tags.set_artwork(art_song, open(os.path.join(HERE, "art.png"), "rb").read(), "image/png")
+lib.add_file(art_song)
+tid = lib.tracks()[0]["id"]
+sh = sharing.Share(lib, port=0, host="127.0.0.1")
+port = sh.start()
+try:
+    c = http.client.HTTPConnection("127.0.0.1", port, timeout=5)
+    c.request("HEAD", "/bpss/art/%d" % tid)
+    r = c.getresponse()
+    body = r.read()
+    cl = int(r.getheader("Content-Length") or "0")
+    check(r.status == 200 and cl > 0 and body == b"", "HEAD /bpss/art returns no body", (r.status, cl, len(body)))
+    c.close()
+finally:
+    sh.stop()
+
 print("%d checks, %d failed" % (N[0], len(FAILS)))
 print("all passed" if not FAILS else "FAILED")
 sys.stdout.flush()

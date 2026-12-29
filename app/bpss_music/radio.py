@@ -186,8 +186,11 @@ def resolve(url, look_inside=False):
         return url
     if not looks_like_playlist(url) and not look_inside:
         return url
+    net.check_web(url)
     req = urllib.request.Request(url, headers={"User-Agent": net.AGENT})
-    with urllib.request.urlopen(req, timeout=15) as r:
+    opener = urllib.request.build_opener(net._Redirects())
+    with opener.open(req, timeout=15) as r:
+        net.check_web(r.geturl())
         ctype = (r.headers.get("Content-Type") or "").split(";")[0].strip().lower()
         if look_inside and ctype.startswith("audio/") and ctype not in PLAYLIST_TYPES:
             return url              # a stream after all

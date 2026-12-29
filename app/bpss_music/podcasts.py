@@ -411,11 +411,14 @@ class Podcasts:
             self.lib.db.commit()
 
     def file_for(self, ep):
+        from urllib.parse import urlsplit
         p = self.show(ep["podcast"])
-        ext = os.path.splitext(ep["url"].split("?")[0])[1] or {"audio/mpeg": ".mp3", "audio/x-m4a": ".m4a",
-                                                                "audio/mp4": ".m4a", "audio/ogg": ".ogg",
-                                                                "video/mp4": ".mp4", "video/x-m4v": ".m4v",
-                                                                "video/quicktime": ".mov", "video/webm": ".webm"}.get(ep["mime"], ".mp3")
+        raw_ext = os.path.splitext(urlsplit(ep["url"]).path)[1].lower()
+        ext = raw_ext if re.match(r"^\.[a-z0-9]{1,8}$", raw_ext) else ""
+        ext = ext or {"audio/mpeg": ".mp3", "audio/x-m4a": ".m4a",
+                      "audio/mp4": ".m4a", "audio/ogg": ".ogg",
+                      "video/mp4": ".mp4", "video/x-m4v": ".m4v",
+                      "video/quicktime": ".mov", "video/webm": ".webm"}.get(ep["mime"], ".mp3")
         safe = lambda s: re.sub(r"[^\w\- .,()']+", "_", s or "untitled").strip()[:80]  # noqa: E731
         d = os.path.join(self.folder, safe(p["title"] if p else "Podcast"))
         os.makedirs(d, exist_ok=True)

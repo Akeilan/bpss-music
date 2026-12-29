@@ -25,7 +25,7 @@ Gst.init(None)
 
 MUSICBRAINZ = os.environ.get("BPSS_MUSIC_MUSICBRAINZ", "https://musicbrainz.org/ws/2")
 COVERART = os.environ.get("BPSS_MUSIC_COVERART", "https://coverartarchive.org")
-MB_AGENT = "BpssChord/%s ( https://github.com/Akeilan/folio-chord )" % net.VERSION
+MB_AGENT = "BpssChord/%s ( https://github.com/Akeilan/bpss-music )" % net.VERSION
 
 # Import Settings: label -> (extension, encoder pipeline)
 FORMATS = {
@@ -316,7 +316,7 @@ def burn(paths, device, kind="audio", gap=2.0, speed=0, progress=None, log=None)
             stage = os.path.join(work, "files")
             os.makedirs(stage)
             for p in paths:
-                shutil.copy(p, stage)
+                shutil.copy(p, free_path(os.path.join(stage, os.path.basename(p))))
             subprocess.check_call([mk, "-quiet", "-r", "-J", "-V", "Music Player", "-o", iso, stage])
             args = [cmd, "-v", "-data", "dev=" + device] + (["speed=%d" % speed] if speed else []) + [iso]
         if progress:
